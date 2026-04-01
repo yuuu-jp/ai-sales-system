@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>営業 = メディア運営 | AI統合営業システム - 株式会社 U.</title>
+  <meta name="description" content="Webマーケ・SNS・オウンドメディア・PRをAIで統合した次世代営業システム。仮説を量産し、コンテンツとして公開し、刺さった相手に送る。">
+  <meta property="og:title" content="AI統合営業システム - 営業 = メディア運営">
+  <meta property="og:description" content="Webマーケ・SNS・オウンドメディア・PRをAIで統合した次世代営業システム">
+  <meta property="og:image" content="images/ogp.png">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #111827;
+      --bg-card: #1a2035;
+      --accent-blue: #00d4ff;
+      --accent-purple: #a855f7;
+      --accent-gradient: linear-gradient(135deg, #00d4ff, #a855f7);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(100, 116, 139, 0.2);
+      --glow-blue: 0 0 20px rgba(0, 212, 255, 0.3);
+      --glow-purple: 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/hero-bg.png') center/cover no-repeat;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,14,26,0.3) 0%, rgba(10,14,26,0.85) 80%, var(--bg-primary) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border: 1px solid var(--accent-blue);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      margin-bottom: 2rem;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 36px;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-blue);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 100px 0;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-blue);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 3rem;
+    }
+    .section-center {
+      text-align: center;
+    }
+    .section-center .section-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== BEFORE / AFTER ===== */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 3rem;
+    }
+    .ba-card {
+      border-radius: 16px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ba-card.before {
+      background: linear-gradient(135deg, #1e1e2e, #2a2a3d);
+      border: 1px solid rgba(100,116,139,0.15);
+    }
+    .ba-card.after {
+      background: linear-gradient(135deg, #0d1f3c, #1a1040);
+      border: 1px solid rgba(0,212,255,0.2);
+      box-shadow: var(--glow-blue);
+    }
+    .ba-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ba-card.before h3 { color: var(--text-muted); }
+    .ba-card.after h3 { color: var(--accent-blue); }
+    .ba-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ba-card li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+    }
+    .ba-card.before li { color: var(--text-muted); }
+    .ba-card.after li { color: var(--text-primary); }
+    .ba-card li .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .ba-card.before li .icon { background: rgba(100,116,139,0.15); }
+    .ba-card.after li .icon { background: rgba(0,212,255,0.15); }
+    .ba-message {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(168,85,247,0.08));
+      border: 1px solid var(--border-color);
+    }
+    .ba-image {
+      display: block;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      border-radius: 16px;
+      width: 100%;
+    }
+
+    /* ===== CORE CONCEPT ===== */
+    .concept-section {
+      background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary), var(--bg-primary));
+    }
+    .concept-box {
+      text-align: center;
+      padding: 60px 40px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(168,85,247,0.06));
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+    .concept-box h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .concept-box p {
+      font-size: 1.2rem;
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    /* ===== 5 LAYERS ===== */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .layer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .layer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--glow-blue);
+      border-color: rgba(0,212,255,0.3);
+    }
+    .layer-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .layer-card h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    .layer-card .role {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .layer-card .insight {
+      font-size: 0.8rem;
+      color: var(--accent-purple);
+      font-style: italic;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      line-height: 1.5;
+    }
+
+    /* ===== LAYER DETAILS (ACCORDION) ===== */
+    .details-section {
+      background: var(--bg-secondary);
+    }
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .accordion-item.open {
+      border-color: rgba(0,212,255,0.3);
+    }
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .accordion-header:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    .accordion-header .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .accordion-header h4 {
+      flex: 1;
+      font-size: 1.05rem;
+    }
+    .accordion-header .arrow {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: transform 0.3s;
+    }
+    .accordion-item.open .accordion-header .arrow {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 600px;
+    }
+    .accordion-content {
+      padding: 0 24px 24px 72px;
+    }
+    .accordion-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .accordion-content li {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      padding-left: 16px;
+      position: relative;
+    }
+    .accordion-content li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+    .accordion-content .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(0,212,255,0.1);
+      color: var(--accent-blue);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .accordion-content h5 {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin: 16px 0 8px;
+    }
+
+    /* ===== LOOP ===== */
+    .loop-section {
+      position: relative;
+    }
+    .loop-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .loop-image {
+      max-width: 420px;
+      width: 100%;
+      border-radius: 20px;
+    }
+    .loop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-width: 300px;
+    }
+    .loop-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .loop-step:hover {
+      border-color: rgba(0,212,255,0.3);
+      box-shadow: var(--glow-blue);
+    }
+    .loop-step .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .loop-step span {
+      font-size: 0.95rem;
+    }
+    .loop-arrow {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--accent-purple);
+      margin-top: 12px;
+    }
+
+    /* ===== AGENTS ===== */
+    .agents-section {
+      background: var(--bg-secondary);
+    }
+    .agents-image {
+      display: block;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      width: 100%;
+      border-radius: 16px;
+    }
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .agent-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glow-purple);
+      border-color: rgba(168,85,247,0.3);
+    }
+    .agent-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    .agent-card h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .agent-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== VALIDATION ===== */
+    .validation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .val-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .val-card .question {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    .val-card .answer {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+    .val-card .answer.yes { color: #34d399; }
+    .val-card .answer.boom { color: var(--accent-blue); }
+    .val-card .reason {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== ACTION PLAN ===== */
+    .action-section {
+      background: var(--bg-secondary);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 3rem;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(0,212,255,0.06);
+      line-height: 1;
+    }
+    .step-card .step-label {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .step-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    .action-result {
+      text-align: center;
+      padding: 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(168,85,247,0.08));
+      border: 1px solid var(--border-color);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      text-align: center;
+      padding: 120px 0;
+      position: relative;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,212,255,0.08) 0%, transparent 70%);
+    }
+    .cta-section h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .cta-section p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+    .cta-box {
+      display: inline-block;
+      padding: 24px 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      position: relative;
+    }
+    .cta-box h4 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .cta-box ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cta-box li {
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+    }
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+    footer p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .layers-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .ba-grid { grid-template-columns: 1fr; }
+      .layers-grid { grid-template-columns: 1fr 1fr; }
+      .agents-grid { grid-template-columns: 1fr 1fr; }
+      .validation-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .loop-visual { flex-direction: column; gap: 30px; }
+      section { padding: 70px 0; }
+    }
+    @media (max-width: 480px) {
+      .layers-grid { grid-template-columns: 1fr; }
+      .agents-grid { grid-template-columns: 1fr; }
+      .cta-box ul { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-badge">株式会社 U. &mdash; XR / AR 体験設計</div>
+      <h1>営業 = メディア運営</h1>
+      <p>Webマーケ・SNS・オウンドメディア・PRをAIで統合した<br>次世代営業システム</p>
+      <a href="#problem" class="hero-cta">全体像を見る &darr;</a>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BEFORE / AFTER -->
+  <section id="problem">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">Problem &amp; Solution</span>
+        <h2 class="section-title">営業の<span class="gradient-text">パラダイムシフト</span></h2>
+        <p class="section-subtitle">「案件を取りに行く」から「企画アイデアで"指名される"」へ</p>
+      </div>
+      <img src="images/before-after.png" alt="Before/After" class="ba-image fade-up">
+      <div class="ba-grid fade-up">
+        <div class="ba-card before">
+          <h3><span style="font-size:1.5rem">&#x1f6ab;</span> 従来の営業</h3>
+          <ul>
+            <li><span class="icon">&#x1f50d;</span> 案件を探す</li>
+            <li><span class="icon">&#x1f4dd;</span> 提案を考える</li>
+            <li><span class="icon">&#x1f4de;</span> 個別営業</li>
+          </ul>
+        </div>
+        <div class="ba-card after">
+          <h3><span style="font-size:1.5rem">&#x1f680;</span> これからの営業</h3>
+          <ul>
+            <li><span class="icon">&#x1f4a1;</span> 仮説を量産する</li>
+            <li><span class="icon">&#x1f4f0;</span> コンテンツとして公開する</li>
+            <li><span class="icon">&#x1f3af;</span> 刺さった相手に送る</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-message fade-up">
+        &#x1f4a1; 「案件を取りに行く」から「企画アイデアで<strong class="gradient-text">"指名される"</strong>」へ
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CORE CONCEPT -->
+  <section class="concept-section">
+    <div class="container">
+      <div class="concept-box fade-up">
+        <span class="section-label">Core Concept</span>
+        <h2>営業 = <span class="gradient-text">コンテンツ配信</span> &times; <span class="gradient-text">仮説提案</span> &times; <span class="gradient-text">直接アプローチ</span></h2>
+        <p>これをAIで1つのループにつなぐ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 5 LAYERS -->
+  <section id="layers">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">Architecture</span>
+        <h2 class="section-title">AI統合営業の<span class="gradient-text">5レイヤー</span></h2>
+        <p class="section-subtitle">市場観測からアウトバウンドまで、AIが一気通貫でカバー</p>
+      </div>
+      <div class="layers-grid fade-up">
+        <div class="layer-card">
+          <div class="layer-num">1</div>
+          <h4>市場観測</h4>
+          <p class="role">"需要が発生している場所"を検知する</p>
+          <p class="insight">営業しなくても売れる瞬間を見つける方が強い</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">2</div>
+          <h4>コンテンツ生成</h4>
+          <p class="role">問い合わせを生む営業</p>
+          <p class="insight">営業提案そのものを記事として公開すると勝つ</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">3</div>
+          <h4>SNS拡散</h4>
+          <p class="role">まだ課題に気づいてない人に刺す</p>
+          <p class="insight">営業は"気づきの提供"で勝つ</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">4</div>
+          <h4>PR・外部発信</h4>
+          <p class="role">企画を発表する</p>
+          <p class="insight">営業ではなく"未来提案メディア"になる</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">5</div>
+          <h4>AIアウトバウンド</h4>
+          <p class="role">"プレゼン送付"型営業</p>
+          <p class="insight">営業ではなくプレゼン送付に変える</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: LAYER DETAILS -->
+  <section class="details-section" id="details">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label">Deep Dive</span>
+        <h2 class="section-title">各レイヤー<span class="gradient-text">詳細</span></h2>
+        <p class="section-subtitle">クリックして各レイヤーの詳細を確認</p>
+      </div>
+      <div class="accordion fade-up">
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="num">1</span>
+            <h4>市場観測エージェント</h4>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <h5>データソース</h5>
+              <ul>
+                <li><span class="tag">Twitter</span><span class="tag">Instagram</span><span class="tag">イベント情報サイト</span></li>
+                <li><span class="tag">地方自治体ニュース</span><span class="tag">商業施設リリース</span></li>
+              </ul>
+              <h5>AIの出力例（営業シグナル）</h5>
+              <ul>
+                <li>「ナイトイベントやりたい」&rarr; 営業シグナル</li>
+                <li>「観光客減ってる」&rarr; 営業シグナル</li>
+                <li>「新規施設オープン」&rarr; 営業シグナル</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="num">2</span>
+            <h4>コンテンツ生成エージェント <span class="tag" style="margin-left:8px">最重要</span></h4>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <h5>3つのコンテンツ戦略</h5>
+              <ul>
+                <li><strong>問題提起型（SEO）</strong>: 「商業施設 集客 アイデア」「ナイトイベント 成功事例」&rarr; 検索からリード獲得</li>
+                <li><strong>提案型（最重要）</strong>: 「〇〇駅前にXR水族館を作るなら？」&rarr; 強みと一致する仮説提案</li>
+                <li><strong>事例分解型</strong>: 万博XR事例解説（実績: 大阪・関西万博 XRシューティング）&rarr; 信頼性UP</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="num">3</span>
+            <h4>SNS拡散エージェント</h4>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <ul>
+                <li><strong>投稿内容</strong>: Before/After / 仮想企画（CG付き）/ 地域&times;体験アイデア</li>
+                <li><strong>投稿例</strong>: 「神戸の○○にXRナイトツアー入れたらこうなる」</li>
+                <li><strong>AIの役割</strong>: 投稿生成 / バズ分析 / フォーマット最適化</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="num">4</span>
+            <h4>PR・外部サービス活用</h4>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <ul>
+                <li><strong>チャネル</strong>: プレスリリース / note・Medium / 無料記事投稿サイト</li>
+                <li><strong>内容例</strong>: 「〇〇市にXR観光導入提案」「未来の商店街の体験設計」</li>
+                <li><strong>狙い</strong>: 検索露出 / 指名問い合わせ / 信頼構築</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="num">5</span>
+            <h4>AIアウトバウンド営業</h4>
+            <span class="arrow">&#x25BC;</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <ul>
+                <li><strong>従来との違い</strong>: 「話聞いてください」&rarr;「すでに企画作りました」</li>
+                <li><strong>送付例</strong>: 「御社のイベントにこのXR企画どうですか？」</li>
+                <li><strong>送付例</strong>: 「御社施設での回遊性改善案です」</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LOOP -->
+  <section class="loop-section" id="loop">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">System Flow</span>
+        <h2 class="section-title">全体ループ構造 &mdash; <span class="gradient-text">これが勝ち筋</span></h2>
+        <p class="section-subtitle">7つのステップが無限に循環し、営業成果を加速させる</p>
+      </div>
+      <div class="loop-visual fade-up">
+        <img src="images/loop-diagram.png" alt="ループ図" class="loop-image">
+        <div class="loop-steps">
+          <div class="loop-step"><span class="step-num">1</span><span>SNS・Webから需要検知</span></div>
+          <div class="loop-step"><span class="step-num">2</span><span>仮説企画生成</span></div>
+          <div class="loop-step"><span class="step-num">3</span><span>記事化（SEO）</span></div>
+          <div class="loop-step"><span class="step-num">4</span><span>SNS拡散</span></div>
+          <div class="loop-step"><span class="step-num">5</span><span>反応分析</span></div>
+          <div class="loop-step"><span class="step-num">6</span><span>刺さった企画を営業に転用</span></div>
+          <div class="loop-step"><span class="step-num">7</span><span>受注 &rarr; ループ再開</span></div>
+          <div class="loop-arrow">&#x1f504; 受注後、再び Step 1 へ &mdash; 無限ループで加速</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: AGENTS -->
+  <section class="agents-section" id="agents">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">Implementation</span>
+        <h2 class="section-title">Claude Code 実装構成 &mdash; <span class="gradient-text">6つのAIエージェント</span></h2>
+        <p class="section-subtitle">各エージェントが連携し、営業プロセス全体を自動化</p>
+      </div>
+      <img src="images/agents.png" alt="AIエージェント" class="agents-image fade-up">
+      <div class="agents-grid fade-up">
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(0,212,255,0.15);color:#00d4ff;">&#x1f30d;</div>
+          <h4>Trend Agent</h4>
+          <p>SNS/Web収集・トレンド抽出</p>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(168,85,247,0.15);color:#a855f7;">&#x1f4a1;</div>
+          <h4>Idea Agent<br><small style="color:var(--accent-purple)">(コア)</small></h4>
+          <p>場所 &times; 課題 &rarr; 体験企画生成</p>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(52,211,153,0.15);color:#34d399;">&#x1f4dd;</div>
+          <h4>Content Agent</h4>
+          <p>SEO記事生成・note/PR用記事</p>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(251,146,60,0.15);color:#fb923c;">&#x1f4e3;</div>
+          <h4>SNS Agent</h4>
+          <p>投稿生成・バズ分析</p>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(248,113,113,0.15);color:#f87171;">&#x1f4bc;</div>
+          <h4>Sales Agent</h4>
+          <p>営業文生成・パーソナライズ</p>
+        </div>
+        <div class="agent-card">
+          <div class="agent-icon" style="background:rgba(96,165,250,0.15);color:#60a5fa;">&#x1f4ca;</div>
+          <h4>Learning Agent</h4>
+          <p>成果分析・改善</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: VALIDATION -->
+  <section id="validation">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">Validation</span>
+        <h2 class="section-title">検証 &mdash; <span class="gradient-text">3つの問い</span></h2>
+      </div>
+      <div class="validation-grid fade-up">
+        <div class="val-card">
+          <p class="question">問い合わせは増えるか？</p>
+          <p class="answer yes">増える</p>
+          <p class="reason">XRは「知られてないだけ」。アイデア提示でニーズが顕在化する</p>
+        </div>
+        <div class="val-card">
+          <p class="question">営業効率は上がるか？</p>
+          <p class="answer boom">爆上がり</p>
+          <p class="reason">1件ずつ考える必要がなくなる。既存コンテンツを使い回せる</p>
+        </div>
+        <div class="val-card">
+          <p class="question">競争優位になるか？</p>
+          <p class="answer yes">ほぼ確実にYes</p>
+          <p class="reason">他社は待ち営業。あなたは市場を作る</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: ACTION PLAN -->
+  <section class="action-section" id="action">
+    <div class="container">
+      <div class="fade-up section-center">
+        <span class="section-label">Action Plan</span>
+        <h2 class="section-title">まずやること &mdash; <span class="gradient-text">最初の1ヶ月</span></h2>
+      </div>
+      <div class="steps-grid fade-up">
+        <div class="step-card" data-step="1">
+          <span class="step-label">STEP 1</span>
+          <h4>コンテンツ10本作る</h4>
+          <p>「〇〇にXR入れるなら」シリーズを企画・記事化</p>
+        </div>
+        <div class="step-card" data-step="2">
+          <span class="step-label">STEP 2</span>
+          <h4>SNS毎日投稿</h4>
+          <p>ビジュアル付き企画を毎日投稿し認知を拡大</p>
+        </div>
+        <div class="step-card" data-step="3">
+          <span class="step-label">STEP 3</span>
+          <h4>10社に提案送る</h4>
+          <p>記事ベースで「企画済み提案」として送付</p>
+        </div>
+      </div>
+      <div class="action-result fade-up">
+        &#x1f3af; SEO流入 + SNS拡散 + 直接営業 &rarr; <strong class="gradient-text">全部同時に回る</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: CTA -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <h2 class="fade-up"><span class="gradient-text">営業 = メディア運営</span></h2>
+      <p class="fade-up">仮説を量産し、コンテンツとして公開し、刺さった相手に送る。<br>AIがすべてをつなぐ。</p>
+      <div class="cta-box fade-up">
+        <h4>Next Steps</h4>
+        <ul>
+          <li>&#x2699;&#xFE0F; 実装コード設計</li>
+          <li>&#x1f4c4; コンテンツテンプレート</li>
+          <li>&#x1f4f1; SNS投稿フォーマット</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <a href="https://yuuu.jp" target="_blank" rel="noopener">株式会社 U.</a> &mdash; XR / AR 体験設計</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Accordion
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      // Toggle clicked
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>
